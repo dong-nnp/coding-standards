@@ -115,4 +115,4 @@ Quy tắc chung: Comment giải thích tại sao có dòng code này và những
 ## Comment phải luôn được cập nhật
 - Khi sửa code phải kiểm tra comment liên quan và phải xóa những comment đã outmeta
 
-## KHÔNG ĐƯỢC COMMENT MỘT CÁCH CỢT NHẢ
+## KHÔNG ĐƯỢC COMMENT CỢT NHẢ
