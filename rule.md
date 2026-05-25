@@ -84,7 +84,7 @@ bin/
 - Không hardcode các giá trị business logic
 Ví dụ:
 ```ts
-if (status = 1) //không ai biết 1 là cái gì
+if (status = 1) // 1 là cái chóa gì?
 ```
 Thay vào đó: 
 ```ts
