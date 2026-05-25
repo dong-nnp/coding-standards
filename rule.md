@@ -19,7 +19,7 @@
 # B. Quy tắc cấu trúc & formatting
 ## Formatting
 
-- Tất cả phải sử dụng `Prettier` để format code tự động và phải format trước khi commit
+- Tất cả phải sử dụng Prettier để format code tự động và phải format trước khi commit
   
 ## Import
 
@@ -139,8 +139,8 @@ Quy tắc chung: Comment giải thích tại sao có dòng code này và những
   
 ## WHERE
 
-- Sử dụng `EXPLAIN` hoặc `EXPLAIN ANALYZE` để kiểm tra execution plan trước khi viết query phức tạp.
-- Tránh dùng hàm xử lý trực tiếp trong mệnh đề `WHERE` nếu có thể làm mất khả năng sử dụng Index.
+- Sử dụng EXPLAIN hoặc EXPLAIN ANALYZE để kiểm tra execution plan trước khi viết query phức tạp.
+- Tránh dùng hàm xử lý trực tiếp trong mệnh đề WHERE nếu có thể làm mất khả năng sử dụng Index.
 - Ưu tiên query có thể tận dụng Index.
 
 ### Thay vì
@@ -151,7 +151,7 @@ from users
 where lower(email) = 'test@test.com';
 ```
 
- Không sử dụng được Index trên cột `email`.
+ Không sử dụng được Index trên cột email.
 
 ### Nên:
 
@@ -165,9 +165,9 @@ where email = 'test@test.com';
 
 ## JOIN
 
-- Luôn sử dụng `inner join`, `left join`, `right join` rõ ràng.
+- Luôn sử dụng inner join, left join, right join rõ ràng.
 - Không sử dụng implicit join (`from a, b where ...`).
-- Luôn có điều kiện `on` rõ ràng khi join.
+- Luôn có điều kiện on rõ ràng khi join.
 - Đặt alias ngắn gọn và dễ hiểu cho bảng.
 
 ### Thay vì:
@@ -194,7 +194,7 @@ inner join orders o
 
 ## INSERT / UPDATE
 
-- Sử dụng batch insert thay vì chạy nhiều câu lệnh `insert` trong vòng lặp.
+- Sử dụng batch insert thay vì chạy nhiều câu lệnh insert trong vòng lặp.
 - Giảm số lần kết nối database và tăng performance.
 - Luôn sử dụng transaction khi cập nhật nhiều bảng liên quan.
 
