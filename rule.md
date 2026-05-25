@@ -2,7 +2,7 @@
 
 ## 1. QUY TẮC VIẾT CODE (CODING RULES)
 
-# A. Quy tắc đặt tên (Naming Conventions)
+# A. Quy tắc đặt tên (Naming conventions)
 
 | Đối tượng | Rule | Example | Note |
 |---|---|---|---|
@@ -19,7 +19,7 @@
 # B. Quy tắc cấu trúc & formatting
 ## Formatting
 
-- Tất cả phải sử dụng Prettier để format code tự động và phải format trước khi commit
+- Tất cả phải sử dụng `Prettier` để format code tự động và phải format trước khi commit
   
 ## Import
 
@@ -41,7 +41,7 @@ import UserService from "@/services/UserService";
 
 ---
 
-## Alias Path
+## Alias path
 
 - Sử dụng alias `@/` cho absolute path
 
@@ -68,13 +68,12 @@ bin/
 
 ---
 
-# C. Logic Rule
+# C. Logic rule
 
-## Tránh Duplicate Code
+## Tránh duplicate code
 
 - Nếu logic bị lặp từ 2 lần trở lên thì nên cân nhắc refactor thành function/module dùng chung
 - Không copy-paste code chỉ để sửa vài dòng nhỏ
-
 ---
 
 ## Tránh hardcode
@@ -88,11 +87,11 @@ Thay vào đó:
 ```ts
 const STATUS_ACTIVE = 1;
 ```
-- Ưu tiên dùng Enum nếu có nhiều trạng thái
+- Ưu tiên dùng `enum` nếu có nhiều trạng thái
 - Chỉ hardcode nếu giá trị mang tính kỹ thuật cố định và không phải là business rule
 ---
 
-# D. Quy tắc Comment
+# D. Quy tắc comment
 Quy tắc chung: Comment giải thích tại sao có dòng code này và những logic hoặc nghiệp vụ phức tạp , không được dùng để chữa cháy cho code khó hiểu
 
 ## Không comment lại thứ mà code đã thể hiện
@@ -112,12 +111,146 @@ Quy tắc chung: Comment giải thích tại sao có dòng code này và những
 
 ## Comment phải luôn được cập nhật
 - Khi sửa code phải kiểm tra comment liên quan và phải xóa những comment đã outmeta
-
-## KHÔNG ĐƯỢC COMMENT CỢT NHẢ
+- 
+## Không được comment cợt nhả
+---
 
 ## 2. QUY TẮC VIẾT SQL (SQL RULES)
 
 # A. Quy tắc đặt tên và thiết kế (Naming and design conventions)
+- Đặt tên: Viết thường, dùng dấu gạch dưới (user_accounts, order_id). Tên table nển sử dụng danh từ số nhiều để mô tả.
+- Primary Key: Tên cột là id. Kiểu dữ liệu nên là BIGINT (để tránh tràn khi scale).
+- Timestamp: Các table luôn có 2 cột là created_at và updated_at. Các table nếu cần audit user thì nên có cả 4 fields: created_at, updated_at, created_by, updated_by.
+- Soft Delete: Nên sử dụng field is_deleted (hoặc deleted_at), không nên DROP hoàn toàn đối với các feat delete.
+
+---
+
+# B. Quy tắc viết câu query (SQL query rule)
+## Quy tắc chung: 
+- Tất cả query word phải viết thường, không được viết in hoa.
+- Các câu query dài phải xuống dòng
+- Các alias phải rõ nghĩa
+- Luôn dùng các parameterized query để truyền biến, không được nối chuỗi
+- Luôn phải có WHERE khi UPDATE/DELETE
+  
+## SELECT: 
+- Không được sử dụng SELECT * để tránh giẩm performance
+- Phải liệt kê các fields cụ thể khi cần SELECT
+  
+## WHERE
+
+- Sử dụng `EXPLAIN` hoặc `EXPLAIN ANALYZE` để kiểm tra execution plan trước khi viết query phức tạp.
+- Tránh dùng hàm xử lý trực tiếp trong mệnh đề `WHERE` nếu có thể làm mất khả năng sử dụng Index.
+- Ưu tiên query có thể tận dụng Index.
+
+### Thay vì
+
+```sql
+select *
+from users
+where lower(email) = 'test@test.com';
+```
+
+ Không sử dụng được Index trên cột `email`.
+
+### Nên:
+
+```sql
+select *
+from users
+where email = 'test@test.com';
+```
+
+---
+
+## JOIN
+
+- Luôn sử dụng `inner join`, `left join`, `right join` rõ ràng.
+- Không sử dụng implicit join (`from a, b where ...`).
+- Luôn có điều kiện `on` rõ ràng khi join.
+- Đặt alias ngắn gọn và dễ hiểu cho bảng.
+
+### Thay vì:
+
+```sql
+select *
+from users, orders
+where users.id = orders.user_id;
+```
+
+### Nên:
+
+```sql
+select
+    u.id,
+    u.username,
+    o.total_price
+from users u
+inner join orders o
+    on o.user_id = u.id;
+```
+
+---
+
+## INSERT / UPDATE
+
+- Sử dụng batch insert thay vì chạy nhiều câu lệnh `insert` trong vòng lặp.
+- Giảm số lần kết nối database và tăng performance.
+- Luôn sử dụng transaction khi cập nhật nhiều bảng liên quan.
+
+### Thay vì
+
+```sql
+insert into products (name, price) values ('A', 10);
+
+insert into products (name, price) values ('B', 20);
+
+insert into products (name, price) values ('C', 30);
+```
+
+### Thì nên
+
+```sql
+insert into products (name, price)
+values
+    ('A', 10),
+    ('B', 20),
+    ('C', 30);
+```
+
+---
+
+## TRANSACTION
+
+- Luôn wrap trong transaction khi thực hiện nhiều thao tác liên quan đến nhau.
+- Đảm bảo tính toàn vẹn dữ liệu (Data Integrity).
+- Tránh trường hợp update thành công một phần.
+
+### Ví dụ
+
+```sql
+begin;
+
+update accounts
+set balance = balance - 100
+where id = 1;
+
+update accounts
+set balance = balance + 100
+where id = 2;
+
+commit;
+```
+
+
+
+
+
+
+
+
+
+
 
 
 
