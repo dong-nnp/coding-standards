@@ -2,9 +2,7 @@
 
 ## 1. QUY TẮC VIẾT CODE (CODING RULES)
 
-Mục tiêu: Đảm bảo tính nhất quán, dễ đọc và dễ bảo trì.
-
-# A. Quy tắc Đặt tên (Naming Conventions)
+# A. Quy tắc đặt tên (Naming Conventions)
 
 | Đối tượng | Rule | Example | Note |
 |---|---|---|---|
@@ -18,7 +16,7 @@ Mục tiêu: Đảm bảo tính nhất quán, dễ đọc và dễ bảo trì.
 
 ---
 
-# B. Quy tắc Cấu trúc & Formatting
+# B. Quy tắc cấu trúc & formatting
 ## Formatting
 
 - Tất cả phải sử dụng Prettier để format code tự động và phải format trước khi commit
@@ -110,9 +108,21 @@ Quy tắc chung: Comment giải thích tại sao có dòng code này và những
 - Thay vì comment quá nhiều
 
 ## Thêm comment khi fix bug
-- Comment giải thích lý do fix + đã fix như thế nào
+- Comment giải thích lý do fix + đã fix như thế nào 
 
 ## Comment phải luôn được cập nhật
 - Khi sửa code phải kiểm tra comment liên quan và phải xóa những comment đã outmeta
 
 ## KHÔNG ĐƯỢC COMMENT CỢT NHẢ
+
+## 2. QUY TẮC VIẾT SQL (SQL RULES)
+
+# A. Quy tắc đặt tên và thiết kế (Naming and design conventions)
+
+
+
+
+
+
+
+
