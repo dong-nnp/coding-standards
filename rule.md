@@ -19,7 +19,7 @@
 # B. Quy tắc cấu trúc & formatting
 ## Formatting
 
-- Tất cả phải sử dụng Prettier để format code tự động và phải format trước khi commit
+- Tất cả phải sử dụng `Prettier` để format code tự động và phải format trước khi commit
   
 ## Import
 
@@ -118,10 +118,10 @@ Quy tắc chung: Comment giải thích tại sao có dòng code này và những
 ## 2. QUY TẮC VIẾT SQL (SQL RULES)
 
 # A. Quy tắc đặt tên và thiết kế (Naming and design conventions)
-- Đặt tên: Viết thường, dùng dấu gạch dưới (user_accounts, order_id). Tên table nển sử dụng danh từ số nhiều để mô tả.
-- Primary Key: Tên cột là id. Kiểu dữ liệu nên là BIGINT (để tránh tràn khi scale).
-- Timestamp: Các table luôn có 2 cột là created_at và updated_at. Các table nếu cần audit user thì nên có cả 4 fields: created_at, updated_at, created_by, updated_by.
-- Soft Delete: Nên sử dụng field is_deleted (hoặc deleted_at), không nên DROP hoàn toàn đối với các feat delete.
+- Đặt tên: Viết thường, dùng dấu gạch dưới (`user_accounts`, `order_id`). Tên table nển sử dụng danh từ số nhiều để mô tả.
+- Primary Key: Tên cột là `id`. Kiểu dữ liệu nên là `BIGINT` (để tránh tràn khi scale).
+- Timestamp: Các table luôn có 2 cột là `created_at` và `updated_at`. Các table nếu cần audit user thì nên có cả 4 fields: `created_at`, `updated_at`, `created_by`, `updated_by`.
+- Soft Delete: Nên sử dụng field `is_deleted` (hoặc `deleted_at`), không nên `DROP` hoàn toàn đối với các feat delete.
 
 ---
 
@@ -129,18 +129,18 @@ Quy tắc chung: Comment giải thích tại sao có dòng code này và những
 ## Quy tắc chung: 
 - Tất cả query word phải viết thường, không được viết in hoa.
 - Các câu query dài phải xuống dòng
-- Các alias phải rõ nghĩa
-- Luôn dùng các parameterized query để truyền biến, không được nối chuỗi
-- Luôn phải có WHERE khi UPDATE/DELETE
+- Các `alias` phải rõ nghĩa
+- Luôn dùng các `parameterized query` để truyền biến, không được nối chuỗi
+- Luôn phải có `WHERE` khi `UPDATE/DELETE`
   
 ## SELECT: 
-- Không được sử dụng SELECT * để tránh giẩm performance
-- Phải liệt kê các fields cụ thể khi cần SELECT
+- Không được sử dụng `SELECT *` để tránh giẩm performance
+- Phải liệt kê các fields cụ thể khi cần `SELECT`
   
 ## WHERE
 
-- Sử dụng EXPLAIN hoặc EXPLAIN ANALYZE để kiểm tra execution plan trước khi viết query phức tạp.
-- Tránh dùng hàm xử lý trực tiếp trong mệnh đề WHERE nếu có thể làm mất khả năng sử dụng Index.
+- Sử dụng `EXPLAIN` hoặc `EXPLAIN ANALYZE` để kiểm tra execution plan trước khi viết query phức tạp.
+- Tránh dùng hàm xử lý trực tiếp trong mệnh đề `WHERE` nếu có thể làm mất khả năng sử dụng Index.
 - Ưu tiên query có thể tận dụng Index.
 
 ### Thay vì
@@ -165,10 +165,10 @@ where email = 'test@test.com';
 
 ## JOIN
 
-- Luôn sử dụng inner join, left join, right join rõ ràng.
+- Luôn sử dụng `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN` rõ ràng.
 - Không sử dụng implicit join (`from a, b where ...`).
-- Luôn có điều kiện on rõ ràng khi join.
-- Đặt alias ngắn gọn và dễ hiểu cho bảng.
+- Luôn có điều kiện on rõ ràng khi `JOIN`.
+- Đặt `alias` ngắn gọn và dễ hiểu cho bảng.
 
 ### Thay vì:
 
@@ -194,28 +194,28 @@ inner join orders o
 
 ## INSERT / UPDATE
 
-- Sử dụng batch insert thay vì chạy nhiều câu lệnh insert trong vòng lặp.
+- Sử dụng `batch insert` thay vì chạy nhiều câu lệnh `insert` trong vòng lặp.
 - Giảm số lần kết nối database và tăng performance.
 - Luôn sử dụng transaction khi cập nhật nhiều bảng liên quan.
 
 ### Thay vì
 
 ```sql
-insert into products (name, price) values ('A', 10);
+insert into members (name, location) values ('dong', 'Viet Nam');
 
-insert into products (name, price) values ('B', 20);
+insert into members (name, location) values ('chuong', '36');
 
-insert into products (name, price) values ('C', 30);
+insert into members (name, location) values ('phuc', 'Campuchia');
 ```
 
 ### Thì nên
 
 ```sql
-insert into products (name, price)
+insert into members (name, location)
 values
-    ('A', 10),
-    ('B', 20),
-    ('C', 30);
+    ('dong', 'Viet Nam'),
+    ('chuong', '36'),
+    ('phuc', 'Campuchia');
 ```
 
 ---
@@ -241,6 +241,67 @@ where id = 2;
 
 commit;
 ```
+
+# 3.CHECKLIST COMMIT REQUEST GIT
+
+Áp dụng cho các Pull Request (PR) / Merge Request (MR) trước khi đẩy lên branch `develop` / `main`.
+
+---
+
+## A. Trước khi Commit (Pre-commit)
+
+- [ ] Phải sử dụng `Prettier` để format code (`npm run format`)
+- [ ] Xóa hết tất cả các `console.log` trong source code
+- [ ] Xóa hết tất cả các comment không cần thiết
+- [ ] Code chạy không được bị lỗi compile
+- [ ] Không có file `.env` hoặc secrets (`API Key`, `password`, ...) trong code mới sửa
+- [ ] Phảikiểm tra các file tạm (`tmp`, `cache`) trong `.gitignore`
+
+---
+
+## B. Commit Message Format (Theo Conventional Commits)
+
+### Cấu trúc
+
+```txt
+<type>(<scope>): <description>
+```
+
+### Thành phần
+
+- `<type>`: Loại thay đổi.
+- `<scope>`: Module bị ảnh hưởng. Ví dụ: `auth`, `database`, `ui`.
+- `<description>`: Mô tả ngắn gọn.
+  - Không viết hoa chữ cái đầu.
+  - Không dùng dấu chấm cuối câu.
+
+### Danh mục Type phổ biến
+
+| Type       | Ý nghĩa |
+|------------|----------|
+| `feat`     | Thêm tính năng mới |
+| `fix`      | Sửa lỗi bug |
+| `refactor` | Tái cấu trúc code (không thay đổi logic) |
+| `chore`    | Cập nhật build script, package version |
+| `docs`     | Thay đổi tài liệu (`README`) |
+| `style`    | Sửa format/code style, không ảnh hưởng logic |
+| `perf`     | Cải thiện hiệu năng |
+
+### Ví dụ
+
+```txt
+feat(auth): add login with Google
+fix(cart): resolve total price calculation error
+docs(readme): update installation guide
+```
+
+---
+
+## C. Khi tạo Pull Request (Merge Request)
+- [ ] Đặt tên branch rõ ràng, viết thường, theo format `<type>/<name>/<short-description-screen>`, ví dụ: `feat/dongnnp/login-screen` (name phải theo format tên + họ đệm)
+- [ ] Phải verify lại code trên local thật kỹ
+- [ ] Mô tả PR rõ ràng (Mục đích, cách selftest)
+- [ ] Xóa branch local sau khi merge (nếu đã merge vào nhánh chính)
 
 
 
