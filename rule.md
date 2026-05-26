@@ -9,7 +9,7 @@
 | Biến (Variables) | camelCase | `userName`, `totalPrice` | Dùng cho biến cục bộ hoặc biến private/protected |
 | Hằng số (Constants) | UPPER_SNAKE_CASE | `MAX_RETRY_COUNT`, `API_BASE_URL` | Dùng cho các giá trị fixed không đổi |
 | Class/Interface | PascalCase | `UserService`, `BaseController` | Viết hoa chữ cái đầu mỗi từ |
-| Hàm/Method | camelCase (động từ) | `getUser`, `getUserById`, `getUsers`, `getAllUsers` | Tên hàm nên mô tả hành động |
+| Hàm/Method | camelCase (động từ) | `getUsers`, `getUser`,  | Sử dụng danh từ số ít, số nhiều để mô tả |
 | File/Component | PascalCase hoặc kebab-case | `UserController.ts` hoặc `user-controller.ts` | PascalCase cho component và kebab-case cho các loại file khác, tuân thủ quy tắc đặt tên của nestjs với module, service, controller, ... |
 | Database Table | snake_case | `users`, `order_items` | Ưu tiên singular/plural theo convention team |
 | Database Column | snake_case | `created_at`, `is_active` | Không dùng dấu cách |
