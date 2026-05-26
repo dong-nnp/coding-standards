@@ -9,8 +9,8 @@
 | Biến (Variables) | camelCase | `userName`, `totalPrice` | Dùng cho biến cục bộ hoặc biến private/protected |
 | Hằng số (Constants) | UPPER_SNAKE_CASE | `MAX_RETRY_COUNT`, `API_BASE_URL` | Dùng cho các giá trị fixed không đổi |
 | Class/Interface | PascalCase | `UserService`, `BaseController` | Viết hoa chữ cái đầu mỗi từ |
-| Hàm/Method | camelCase (động từ) | `getUserInfo()`, `calculateTotal()` | Tên hàm nên mô tả hành động |
-| File/Component | PascalCase hoặc kebab-case | `UserController.ts` hoặc `user-controller.ts` | Tùy theo công nghệ |
+| Hàm/Method | camelCase (động từ) | `getUser`, `getUserById`, `getUsers`, `getAllUsers` | Tên hàm nên mô tả hành động |
+| File/Component | PascalCase hoặc kebab-case | `UserController.ts` hoặc `user-controller.ts` | PascalCase cho component và kebab-case cho các loại file khác, tuân thủ quy tắc đặt tên của nestjs với module, service, controller, ... |
 | Database Table | snake_case | `users`, `order_items` | Ưu tiên singular/plural theo convention team |
 | Database Column | snake_case | `created_at`, `is_active` | Không dùng dấu cách |
 
@@ -121,7 +121,7 @@ Quy tắc chung: Comment giải thích tại sao có dòng code này và những
 - Đặt tên: Viết thường, dùng dấu gạch dưới (`user_accounts`, `order_id`). Tên table nển sử dụng danh từ số nhiều để mô tả.
 - Primary Key: Tên cột là `id`. Kiểu dữ liệu nên là `BIGINT` (để tránh tràn khi scale).
 - Timestamp: Các table luôn có 2 cột là `created_at` và `updated_at`. Các table nếu cần audit user thì nên có cả 4 fields: `created_at`, `updated_at`, `created_by`, `updated_by`.
-- Soft Delete: Nên sử dụng field `is_deleted` (hoặc `deleted_at`), không nên `DROP` hoàn toàn đối với các feat delete.
+- Soft Delete: Nên sử dụng field `is_deleted`, không nên `DROP` hoàn toàn đối với các feat delete.
 
 ---
 
@@ -255,7 +255,7 @@ commit;
 - [ ] Xóa hết tất cả các comment không cần thiết
 - [ ] Code chạy không được bị lỗi compile
 - [ ] Không có file `.env` hoặc secrets (`API Key`, `password`, ...) trong code mới sửa
-- [ ] Phảikiểm tra các file tạm (`tmp`, `cache`) trong `.gitignore`
+- [ ] Phải kiểm tra các file tạm (`tmp`, `cache`) trong `.gitignore`
 
 ---
 
@@ -282,6 +282,7 @@ commit;
 | `feat`     | Thêm tính năng mới |
 | `fix`      | Sửa lỗi bug |
 | `refactor` | Tái cấu trúc code (không thay đổi logic) |
+| `update`   | Sửa requirement , không phải bug cũng không phải new feat |
 | `chore`    | Cập nhật build script, package version |
 | `docs`     | Thay đổi tài liệu (`README`) |
 | `style`    | Sửa format/code style, không ảnh hưởng logic |
@@ -301,7 +302,6 @@ docs(readme): update installation guide
 - [ ] Đặt tên branch rõ ràng, viết thường, theo format `<type>/<name>/<short-description-screen>`, ví dụ: `feat/dongnnp/login-screen` (name phải theo format tên + họ đệm)
 - [ ] Phải verify lại code trên local thật kỹ
 - [ ] Mô tả PR rõ ràng (Mục đích, cách selftest)
-- [ ] Xóa branch local sau khi merge (nếu đã merge vào nhánh chính)
 
 
 
