@@ -92,7 +92,26 @@ const STATUS_ACTIVE = 1;
 ---
 
 # D. Quy tắc comment
-Quy tắc chung: Comment giải thích tại sao có dòng code này và những logic hoặc nghiệp vụ phức tạp , không được dùng để chữa cháy cho code khó hiểu
+Quy tắc chung: 
+- Comment giải thích tại sao có dòng code này và những logic hoặc nghiệp vụ phức tạp , không được dùng để chữa cháy cho code khó hiểu
+- Với mỗi hàm hoặc component, comment tên tác giả và id task theo format: <author> <#id-task> start ... <author> <#id-task> end
+- Đối với các function common, chỉ cần ghi id task
+- Ví dụ
+
+```ts
+// DongNNP #101 start
+function a {
+  formatName(), 
+  return b,
+}
+// DongNNP #101 end
+
+// #101 #102 ...
+function formatName {
+}
+
+```
+
 
 ## Không comment lại thứ mà code đã thể hiện
 - Comment không được mô tả những gì có thể đọc được trực tiếp từ code
