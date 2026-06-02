@@ -318,7 +318,7 @@ docs(readme): update installation guide
 ---
 
 ## C. Khi tạo Pull Request (Merge Request)
-- [ ] Đặt tên branch rõ ràng, viết thường, theo format `<type>/<id-issue>/<name>/<id-task-short-description-screen>`, ví dụ: `feat/2/dongnnp/login-screen` (name phải theo format tên + họ đệm)
+- [ ] Đặt tên branch rõ ràng, viết thường, theo format `<type>/<id-issue>/<name>/<id-task-short-description-screen>`, ví dụ: `feat/2/dongnnp/002-login-screen` (name phải theo format tên + họ đệm)
 - [ ] Phải verify lại code trên local thật kỹ
 - [ ] Mô tả PR rõ ràng (Mục đích, cách selftest)
 
