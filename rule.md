@@ -41,18 +41,6 @@ import UserService from "@/services/UserService";
 
 ---
 
-## Alias path
-
-- Sử dụng alias `@/` cho absolute path
-
-Ví dụ:
-
-```ts
-import Button from "@/components/Button";
-```
-
----
-
 ## Gitignore
 
 Tuyệt đối không commit:
